@@ -2,3 +2,6 @@
 **/run_test
 *.deb
 *.tar.gz
+*.gcno
+core
+vgcore.*

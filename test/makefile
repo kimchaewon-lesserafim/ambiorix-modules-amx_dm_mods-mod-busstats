@@ -13,14 +13,10 @@ clean:
 	rm -rf $(OBJDIR)
 	rm -rf $(OBJDIR)/$(COVERREPORT)
 
-coverage: $(OBJDIR)/$(COVERREPORT)/
-	cd $(OBJDIR) && \
-	for i in $$(find . -type f -iname "*.o" ! -iname "dummy_be.o"); do \
-		gcov -c -b -f --long-file-names --preserve-paths $$i > /dev/null; \
-    done
-	@cd $(OBJDIR) && for i in $$(find . -name "*.h.gcov"); do rm $$i > /dev/null; done
-	cd $(OBJDIR) && gcovr -k -p -r ../../.. -s -g --html --html-details -o ./$(COVERREPORT)/index.html
-	cd $(OBJDIR) && gcovr -k -p -r ../../.. -s -g | tee ./$(COVERREPORT)/gcovr_summary.txt
+# Note: standard coverage measuring does not measure the code ran under a separate amxrt process,
+#       since the module is so tiny it's probably not worth the effort to measure coverage,
+#       but if you want it feel free to set that up.
+coverage: run
 
 $(OBJDIR)/:
 	mkdir -p $@

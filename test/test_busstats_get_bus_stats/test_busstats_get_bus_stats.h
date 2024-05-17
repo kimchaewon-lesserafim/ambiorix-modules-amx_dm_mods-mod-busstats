@@ -51,24 +51,14 @@
 ** USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **
 ****************************************************************************/
-#include <stdlib.h>
-#include <stdio.h>
-#include <setjmp.h>
-#include <stdarg.h>
-#include <cmocka.h>
 
-#include <amxc/amxc_macros.h>
-#include <amxc/amxc.h>
-#include <amxp/amxp.h>
+#ifndef __TEST_BUSSTATS_GET_BUS_STATS_H__
+#define __TEST_BUSSTATS_GET_BUS_STATS_H__
 
-#include <amxd/amxd_dm.h>
-#include <amxd/amxd_object.h>
-#include <amxd/amxd_transaction.h>
+int test_busstat_get_bus_stats_setup(void** state);
 
-#include <amxo/amxo.h>
+int test_busstat_get_bus_stats_teardown(void** state);
 
-#include "test_busstats_something.h"
+void test_busstats_get_bus_stats(void** state);
 
-void test_busstats_something(UNUSED void** state) {
-    assert_int_equal(1 + 1, 2);
-}
+#endif

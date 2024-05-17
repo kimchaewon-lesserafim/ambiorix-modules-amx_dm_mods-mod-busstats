@@ -75,7 +75,11 @@ extern "C"
 #include <amxb/amxb.h>
 
 
-int _busstats_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
+int _main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
+
+void app_start(UNUSED const char* const sig_name,
+               UNUSED const amxc_var_t* const data,
+               UNUSED void* const priv);
 
 #ifdef __cplusplus
 }

@@ -52,9 +52,16 @@
 **
 ****************************************************************************/
 
-#ifndef __TEST_BUSSTATS_SOMETHING_H__
-#define __TEST_BUSSTATS_SOMETHING_H__
+#include <stdlib.h>
+#include <setjmp.h>
+#include <stdarg.h>
+#include <cmocka.h>
 
-void test_busstats_something(void** state);
+#include "test_busstats_get_bus_stats.h"
 
-#endif
+int main(void) {
+    const struct CMUnitTest tests[] = {
+        cmocka_unit_test_setup_teardown(test_busstats_get_bus_stats, test_busstat_get_bus_stats_setup, test_busstat_get_bus_stats_teardown),
+    };
+    return cmocka_run_group_tests(tests, NULL, NULL);
+}
