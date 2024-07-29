@@ -93,19 +93,19 @@ static void s_register (void) {
         amxd_status_t status = amxd_status_unknown_error;
         amxd_object_t* obj = amxc_container_of(it, amxd_object_t, it);
         amxd_function_t* func = NULL;
-        when_null_trace(obj, exit, ERROR, "NULL");
+        when_null(obj, exit);
         status = amxd_function_new(&func,
                                    GETBUSSTATS_RPC_FUNCTION_NAME,
                                    AMXC_VAR_ID_NULL,
                                    s_get_bus_stats);
         if((status != amxd_status_ok) || (func == NULL)) {
-            SAH_TRACEZ_ERROR(ME, "Error creating function " GETBUSSTATS_RPC_FUNCTION_NAME);
+            SAH_TRACEZ_ERROR(ME, "Error creating function %s", GETBUSSTATS_RPC_FUNCTION_NAME);
             continue;
         }
         amxd_function_set_attr(func, amxd_fattr_protected, true);
         status = amxd_object_add_function(obj, func);
         if((status != amxd_status_ok) || (func == NULL)) {
-            SAH_TRACEZ_ERROR(ME, "Error adding function " GETBUSSTATS_RPC_FUNCTION_NAME);
+            SAH_TRACEZ_ERROR(ME, "Error adding function %s", GETBUSSTATS_RPC_FUNCTION_NAME);
         }
     }
 
