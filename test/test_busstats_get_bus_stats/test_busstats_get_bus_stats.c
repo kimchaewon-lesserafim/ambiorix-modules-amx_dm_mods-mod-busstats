@@ -95,14 +95,18 @@ int test_busstat_get_bus_stats_setup(UNUSED void** state) {
 
     amxp_dir_scan("/usr/bin/mods/amxb", "d_name matches '.*mod-amxb-pcb\\.so'", false, s_load_backend, NULL);
 
+    sleep(2);
+    system("ps aux | grep test_bus");
+
     assert_int_equal(amxb_connect(&bus_ctx1, "pcb:" PCB_SOCKET1), 0);
     assert_int_equal(amxb_connect(&bus_ctx2, "pcb:" PCB_SOCKET2), 0);
 
-    system("./examplecomponent -D -A ./examplecomponent.odl -I ../../odl/"
-           " -L ../../output/$(${CC:-gcc} -dumpmachine)/"
+    system("./examplecomponent -A -I ../../odl/"
+           " -L ./"
            " -B /usr/bin/mods/amxb/*mod-amxb-pcb.so"
            " -u pcb:" PCB_SOCKET1
-           " -u pcb:" PCB_SOCKET2);
+           " -u pcb:" PCB_SOCKET2
+           " ./examplecomponent.odl &");
 
     return 0;
 }

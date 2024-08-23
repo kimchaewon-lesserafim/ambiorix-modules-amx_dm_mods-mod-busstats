@@ -26,9 +26,6 @@ $(OBJDIR)/:
 clean:
 	rm -rf $(TARGET) $(OBJDIR) 
 
-$(TARGET_COMPONENT_SO):
-	make -C ../../src
+$(TARGET):
 
-$(TARGET): $(TARGET_COMPONENT_SO)
-
-.PHONY: clean $(OBJDIR)/ $(TARGET_COMPONENT_SO)
+.PHONY: clean $(OBJDIR)/

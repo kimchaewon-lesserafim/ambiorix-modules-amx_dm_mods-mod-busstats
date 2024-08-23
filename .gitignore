@@ -5,3 +5,4 @@
 *.gcno
 core
 vgcore.*
+test/*.so
