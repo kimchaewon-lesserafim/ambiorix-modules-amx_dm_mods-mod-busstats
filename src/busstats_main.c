@@ -64,6 +64,7 @@
 static amxd_dm_t* s_dm;
 
 #define GETBUSSTATS_RPC_FUNCTION_NAME "GetBusStats"
+#define RESETBUSSTATS_RPC_FUNCTION_NAME "ResetBusStats"
 
 /** @implements amxd_object_fn_t */
 static amxd_status_t s_get_bus_stats (UNUSED amxd_object_t* object,
@@ -87,12 +88,31 @@ static amxd_status_t s_get_bus_stats (UNUSED amxd_object_t* object,
     return amxd_status_ok;
 }
 
+static amxd_status_t s_reset_bus_stats (UNUSED amxd_object_t* object,
+                                        UNUSED amxd_function_t* func,
+                                        UNUSED amxc_var_t* args,
+                                        UNUSED amxc_var_t* ret) {
+
+    amxc_array_t* uris = amxb_list_uris();
+    for(amxc_array_it_t* it = amxc_array_get_first(uris); it != NULL; it = amxc_array_it_get_next(it)) {
+        const char* uri = amxc_array_it_get_data(it);
+        amxb_bus_ctx_t* ctx = amxb_find_uri(uri);
+        if(ctx == NULL) {
+            SAH_TRACEZ_ERROR(ME, "No bus context found for %s", uri);
+        }
+
+        amxb_stats_reset(ctx);
+    }
+
+    return amxd_status_ok;
+}
 
 static void s_register (void) {
     amxd_object_for_each(child, it, amxd_dm_get_root(s_dm)) {
         amxd_status_t status = amxd_status_unknown_error;
         amxd_object_t* obj = amxc_container_of(it, amxd_object_t, it);
         amxd_function_t* func = NULL;
+
         when_null(obj, exit);
         status = amxd_function_new(&func,
                                    GETBUSSTATS_RPC_FUNCTION_NAME,
@@ -106,6 +126,20 @@ static void s_register (void) {
         status = amxd_object_add_function(obj, func);
         if((status != amxd_status_ok) || (func == NULL)) {
             SAH_TRACEZ_ERROR(ME, "Error adding function %s", GETBUSSTATS_RPC_FUNCTION_NAME);
+        }
+
+        status = amxd_function_new(&func,
+                                   RESETBUSSTATS_RPC_FUNCTION_NAME,
+                                   AMXC_VAR_ID_NULL,
+                                   s_reset_bus_stats);
+        if((status != amxd_status_ok) || (func == NULL)) {
+            SAH_TRACEZ_ERROR(ME, "Error creating function %s", RESETBUSSTATS_RPC_FUNCTION_NAME);
+            continue;
+        }
+        amxd_function_set_attr(func, amxd_fattr_protected, true);
+        status = amxd_object_add_function(obj, func);
+        if((status != amxd_status_ok) || (func == NULL)) {
+            SAH_TRACEZ_ERROR(ME, "Error adding function %s", RESETBUSSTATS_RPC_FUNCTION_NAME);
         }
     }
 
