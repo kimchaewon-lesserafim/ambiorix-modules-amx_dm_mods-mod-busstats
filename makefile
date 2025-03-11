@@ -28,11 +28,11 @@ clean:
 
 install: all
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(DEST)/usr/lib/amx/modules/$(COMPONENT).so
-	$(INSTALL) -D -p -m 0644 odl/mod-busstats.odl $(DEST)/etc/amx/modules/mod-busstats.odl
+	$(INSTALL) -D -p -m 0644 odl/mod_busstats.odl $(DEST)/etc/amx/modules/mod_busstats.odl
 
 package: all
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(PKGDIR)/usr/lib/amx/modules/$(COMPONENT).so
-	$(INSTALL) -D -p -m 0644 odl/mod-busstats.odl $(PKGDIR)/etc/amx/modules/mod-busstats.odl
+	$(INSTALL) -D -p -m 0644 odl/mod_busstats.odl $(PKGDIR)/etc/amx/modules/mod_busstats.odl
 	cd $(PKGDIR) && $(TAR) -czvf ../$(COMPONENT)-$(VERSION).tar.gz .
 	cp $(PKGDIR)../$(COMPONENT)-$(VERSION).tar.gz .
 	make -C packages
@@ -41,7 +41,7 @@ changelog:
 	$(call create_changelog)
 
 doc:
-	$(eval ODLFILES += odl/mod-busstats.odl)
+	$(eval ODLFILES += odl/mod_busstats.odl)
 
 	mkdir -p output/xml
 	mkdir -p output/html
