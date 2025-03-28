@@ -16,4 +16,4 @@
     }
 }
 
-#include "mod-busstats.odl";
+#include "mod_busstats.odl";

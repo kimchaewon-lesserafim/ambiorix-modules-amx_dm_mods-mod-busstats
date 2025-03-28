@@ -3,9 +3,9 @@
 
 ## Usage
 
-mod-busstats allows to fetch the statistics on usage of the inter-process communication bus connections of a component.
+mod_busstats allows to fetch the statistics on usage of the inter-process communication bus connections of a component.
 
-1. Make sure `#include "mod-busstats.odl";` is included in the .odl file of the component.
+1. Make sure `#include "mod_busstats.odl";` is included in the .odl file of the component.
 2. The bus statistics can be obtained by calling the function `GetBusStats()` on a topmost object of the component.
 
 Example:
@@ -17,7 +17,7 @@ $ cat test-stats.odl
 	}
 }
 
-#include "mod-busstats.odl";
+#include "mod_busstats.odl";
 
 $ amxrt test-stats.odl  &
 [1] 180285
@@ -151,18 +151,18 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     Somebody 😎 ->> ba_cli: [cli] SomeComponent.GetBusStats()
-    ba_cli ->> SomeComponent's mod-busstats.so: [bus] GetBusStats()
-    SomeComponent's mod-busstats.so ->> amxb: get_stats()
+    ba_cli ->> SomeComponent's mod_busstats.so: [bus] GetBusStats()
+    SomeComponent's mod_busstats.so ->> amxb: get_stats()
     activate amxb
-    amxb -->> SomeComponent's mod-busstats.so: { nb_... }
+    amxb -->> SomeComponent's mod_busstats.so: { nb_... }
     deactivate amxb
-    SomeComponent's mod-busstats.so -->> ba_cli : { nb_... }
+    SomeComponent's mod_busstats.so -->> ba_cli : { nb_... }
     ba_cli -->> Somebody 😎: { nb_... }
 ```
 
-In order to retrieve the statistics of a component, the module mod-busstats implements an RPC function `GetBusStats` that returns the stats from `amxb_get_stats`. mod-busstats can be loaded by any component by adding `#include "mod-busstats.odl";` in the .odl file of the component. mod-busstats will then add the `GetBusStats` function under each top object in the component's provided datamodel.
+In order to retrieve the statistics of a component, the module mod_busstats implements an RPC function `GetBusStats` that returns the stats from `amxb_get_stats`. mod_busstats can be loaded by any component by adding `#include "mod_busstats.odl";` in the .odl file of the component. mod_busstats will then add the `GetBusStats` function under each top object in the component's provided datamodel.
 
-For example, if the component provides a datamodel under `DHCPv4Server`, then mod-busstats makes `DHCPv4Server.GetBusStats()` available.
+For example, if the component provides a datamodel under `DHCPv4Server`, then mod_busstats makes `DHCPv4Server.GetBusStats()` available.
 
 This RPC function is protected, so it will not show up in tab-completion.
 
@@ -178,17 +178,17 @@ the mechanism for fetching statistics as shown in the figure below.
 sequenceDiagram
     participant Somebody 😎
     participant ba_cli
-    mod-busstats.so ->> StatsCollector: [bus] subscribe<br>for notifications
+    mod_busstats.so ->> StatsCollector: [bus] subscribe<br>for notifications
     Somebody 😎 ->> ba_cli: [cli] Stats.GetStats()
     ba_cli ->> StatsCollector: [bus] GetStats()
-    StatsCollector ->> mod-busstats.so: [bus] notification
-    activate mod-busstats.so
-    mod-busstats.so ->> amxb: amxb_stats_get()
+    StatsCollector ->> mod_busstats.so: [bus] notification
+    activate mod_busstats.so
+    mod_busstats.so ->> amxb: amxb_stats_get()
     activate amxb
-    amxb -->> mod-busstats.so: { nb_... }
+    amxb -->> mod_busstats.so: { nb_... }
     deactivate amxb
-    mod-busstats.so -->> Stats: { nb_... }
-    deactivate mod-busstats.so
+    mod_busstats.so -->> Stats: { nb_... }
+    deactivate mod_busstats.so
     StatsCollector -->> ba_cli : { nb_... }
     ba_cli -->> Somebody 😎: { nb_... }
 ```

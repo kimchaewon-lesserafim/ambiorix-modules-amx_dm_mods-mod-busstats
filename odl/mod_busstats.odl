@@ -1,9 +1,9 @@
-import "mod-busstats.so" as "mod-busstats";
+import "mod-busstats.so" as "mod_busstats";
 
 %define {
-    entry-point mod-busstats.main;
+    entry-point mod_busstats.main;
 }
 
 %populate {
-    on event "app:start" call app_start<!import:mod-busstats:app_start!>;
+    on event "app:start" call app_start<!import:mod_busstats:app_start!>;
 }
