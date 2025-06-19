@@ -117,6 +117,86 @@ For example, ubus does not have native support for "get" operations, so there is
 
 Note: the format/structure of the output of `GetBusStats()` is not guaranteed to stay the same or be backwards/forwards compatible.
 
+Stats can be reseted with the ResetBusStats() command :
+```
+$ ba-cli 'MyObject.GetBusStats()'
+> MyObject.GetBusStats()
+MyObject.GetBusStats() returned
+[
+    {
+        pcb:/var/run/mysocket1 = {
+            rx = {
+                operation = {
+                    add = 10,
+                    ...
+                }
+            },
+            tx = {
+                operation = {
+                    add = 0,
+                    ...
+                }
+            }
+        }
+        pcb:/var/run/mysocket2 = {
+            rx = {
+                operation = {
+                    add = 0,
+                    ...
+                }
+            },
+            tx = {
+                operation = {
+                    add = 0,
+                    ...
+                }
+            }
+        }
+    }
+]
+$ ba-cli 'MyObject.ResetBusStats()'
+ > MyObject.ResetBusStats()
+MyObject.ResetBusStats() returned
+[
+    ""
+]
+$ ba-cli 'MyObject.GetBusStats()'
+> MyObject.GetBusStats()
+MyObject.GetBusStats() returned
+[
+    {
+        pcb:/var/run/mysocket1 = {
+            rx = {
+                operation = {
+                    add = 0,
+                    ...
+                }
+            },
+            tx = {
+                operation = {
+                    add = 0,
+                    ...
+                }
+            }
+        }
+        pcb:/var/run/mysocket2 = {
+            rx = {
+                operation = {
+                    add = 0,
+                    ...
+                }
+            },
+            tx = {
+                operation = {
+                    add = 0,
+                    ...
+                }
+            }
+        }
+    }
+]
+```
+
 ## Implementation
 
 ### Create the stats
@@ -196,3 +276,5 @@ sequenceDiagram
 So instead of asking the component directly what its stats are, the component listens to events from a StatsCollector component. When such an event is received, the component gives stats to the StatsCollector, who in turn can give those stats to the user.
 
 Currently this is not implemented.
+
+
